@@ -1,7 +1,7 @@
 {
 	"name": "daveappserver",
 	"description": "Factored code that was appearing in all my servers.",
-	"version": "0.8.8",
+	"version": "0.8.9",
 	"main": "appserver.js",
 	"repository": {
 		"type" : "git",

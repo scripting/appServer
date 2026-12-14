@@ -1,4 +1,4 @@
-var myVersion = "0.8.8", myProductName = "daveAppServer";    
+var myVersion = "0.8.9", myProductName = "daveAppServer";    
 
 exports.start = startup; 
 exports.notifySocketSubscribers = notifySocketSubscribers;
@@ -467,6 +467,16 @@ function cleanFileStats (stats) { //4/19/21 by DW
 		s3.newObject (getS3FilePath (screenname, relpath, flprivate), filetext, type, acl, callback);
 		}
 //storage functions
+	function pathHasDotDot (relpath) { //12/13/26 by DW
+		var flfound = false;
+		const splits = String (relpath).split ("/");
+		splits.forEach (function (item) {
+			if (item === "..") {
+				flfound = true;
+				}
+			});
+		return (flfound);
+		}
 	function getFilePath (screenname, relpath, flprivate) {
 		const folder = (flprivate) ? config.privateFilesPath : config.publicFilesPath;
 		const f = folder + screenname + "/" + relpath;
@@ -1673,6 +1683,14 @@ function startup (options, callback) {
 		
 		if (wordpressHandleRequest (theRequest)) { //9/10/23 by DW
 			return (true);
+			}
+		
+		if (params.relpath !== undefined) { //12/13/26 by DW
+			if (pathHasDotDot (params.relpath)) {
+				const message = "Can't use the path \"" + params.relpath + "\" because it contains \"..\".";
+				returnError ({message});
+				return (true);
+				}
 			}
 		
 		switch (theRequest.lowermethod) {

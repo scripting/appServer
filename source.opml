@@ -29,6 +29,10 @@
 	<body>
 		<outline text="/scripting.com/code/daveappserver/">
 			<outline text="worknotes.md">
+				<outline text="#### 12/13/26; 4:35:14 PM by DW -- v0.8.9">
+					<outline text="Security fix. A file call whose path has &quot;..&quot; as a folder name is now refused. Before this a signed-in user could read, write or delete files outside their own folder.">
+					</outline>
+				</outline>
 				<outline text="#### 7/29/26; 10:31:45 AM by DW">
 					<outline text="Commented an extraneous harmless line, but it displays error message in console.. ">
 					</outline>
@@ -248,7 +252,7 @@
 					</outline>
 					<outline text="&quot;description&quot;: &quot;Factored code that was appearing in all my servers.&quot;,">
 					</outline>
-					<outline text="&quot;version&quot;: &quot;0.8.8&quot;,">
+					<outline text="&quot;version&quot;: &quot;0.8.9&quot;,">
 					</outline>
 					<outline text="&quot;main&quot;: &quot;appserver.js&quot;,">
 					</outline>
@@ -307,7 +311,7 @@
 				</outline>
 			</outline>
 			<outline text="appserver.js">
-				<outline text="var myVersion = &quot;0.8.8&quot;, myProductName = &quot;daveAppServer&quot;;    ">
+				<outline text="var myVersion = &quot;0.8.9&quot;, myProductName = &quot;daveAppServer&quot;;    ">
 				</outline>
 				<outline text="">
 				</outline>
@@ -1550,6 +1554,26 @@
 					</outline>
 				</outline>
 				<outline text="//storage functions">
+					<outline text="function pathHasDotDot (relpath) { //12/13/26 by DW">
+						<outline text="var flfound = false;">
+						</outline>
+						<outline text="const splits = String (relpath).split (&quot;/&quot;);">
+						</outline>
+						<outline text="splits.forEach (function (item) {">
+							<outline text="if (item === &quot;..&quot;) {">
+								<outline text="flfound = true;">
+								</outline>
+								<outline text="}">
+								</outline>
+							</outline>
+							<outline text="});">
+							</outline>
+						</outline>
+						<outline text="return (flfound);">
+						</outline>
+						<outline text="}">
+						</outline>
+					</outline>
 					<outline text="function getFilePath (screenname, relpath, flprivate) {">
 						<outline text="const folder = (flprivate) ? config.privateFilesPath : config.publicFilesPath;">
 						</outline>
@@ -4701,6 +4725,22 @@
 						</outline>
 						<outline text="if (wordpressHandleRequest (theRequest)) { //9/10/23 by DW">
 							<outline text="return (true);">
+							</outline>
+							<outline text="}">
+							</outline>
+						</outline>
+						<outline text="">
+						</outline>
+						<outline text="if (params.relpath !== undefined) { //12/13/26 by DW">
+							<outline text="if (pathHasDotDot (params.relpath)) {">
+								<outline text="const message = &quot;Can't use the path \&quot;&quot; + params.relpath + &quot;\&quot; because it contains \&quot;..\&quot;.&quot;;">
+								</outline>
+								<outline text="returnError ({message});">
+								</outline>
+								<outline text="return (true);">
+								</outline>
+								<outline text="}">
+								</outline>
 							</outline>
 							<outline text="}">
 							</outline>

@@ -1,3 +1,7 @@
+#### 12/13/26; 4:35:14 PM by DW -- v0.8.9
+
+Security fix. A file call whose path has ".." as a folder name is now refused. Before this a signed-in user could read, write or delete files outside their own folder.
+
 #### 7/29/26; 10:31:45 AM by DW
 
 Commented an extraneous harmless line, but it displays error message in console.. 
